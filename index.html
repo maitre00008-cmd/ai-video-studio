@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>AI VIDEO STUDIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">▶</span><span>AI VIDEO <b>STUDIO</b></span></a>
+    <span class="status"><i></i> STUDIO IA</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">CRÉATION VIDÉO PAR INTELLIGENCE ARTIFICIELLE</div>
+      <h1>Imagine. Décris.<br><span>Donne vie à ta vidéo.</span></h1>
+      <p>Transforme tes idées en clips vidéo grâce à l'intelligence artificielle.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel">
+        <div class="panel-head"><div><span class="step">01</span><h2>Décris ta vidéo</h2></div><span class="pill">TEXTE → VIDÉO</span></div>
+        <label for="prompt">TON PROMPT</label>
+        <textarea id="prompt" maxlength="2500" placeholder="Exemple : Un moteur Toyota Probox 3SZ-V en 3D réaliste, les pistons bougent à l'intérieur du bloc moteur, caméra qui tourne lentement autour du moteur, éclairage de studio cinématographique, détails mécaniques précis..."></textarea>
+        <div class="prompt-bottom"><span>Décris le sujet, le mouvement et le type de caméra.</span><span id="count">0 / 2500</span></div>
+        <div class="suggestions">
+          <button class="chip" data-prompt="Un moteur automobile moderne en 3D réaliste, pistons et vilebrequin en mouvement, caméra cinématique qui tourne lentement, éclairage studio, détails mécaniques ultra précis.">⚙️ Moteur 3D</button>
+          <button class="chip" data-prompt="Un smartphone haut de gamme présenté comme une publicité, rotation lente à 360 degrés, reflets élégants, fond noir, lumière cinématographique, rendu photoréaliste.">📱 Publicité produit</button>
+          <button class="chip" data-prompt="Une ville futuriste la nuit sous la pluie, voitures lumineuses qui circulent, caméra aérienne fluide, reflets sur la chaussée, ambiance cinéma science-fiction.">🌃 Cinématique</button>
+        </div>
+        <div class="settings">
+          <div class="field"><label for="duration">DURÉE</label><select id="duration"><option value="5">5 secondes</option><option value="3">3 secondes</option><option value="8">8 secondes</option><option value="10">10 secondes</option><option value="1">1 seconde (test)</option></select></div>
+          <div class="field"><label for="ratio">FORMAT</label><select id="ratio"><option value="9:16">Vertical 9:16 · TikTok</option><option value="16:9">Paysage 16:9 · YouTube</option><option value="1:1">Carré 1:1 · Facebook</option></select></div>
+        </div>
+        <label class="audio"><input type="checkbox" id="audio"> <span>Essayer de générer du son (selon modèle)</span></label>
+        <button id="generate" class="generate"><span>✦</span> GÉNÉRER MA VIDÉO <span class="arrow">→</span></button>
+        <p class="fine">Modèle LTX-2.5 · 480p · Jusqu'à 10 secondes sur l'accès Free. La génération peut consommer des crédits de ton compte.</p>
+      </div>
+      <aside class="side">
+        <div class="preview-card">
+          <div class="preview-top"><span>APERÇU / RÉSULTAT</span><span class="live-dot"></span></div>
+          <div class="preview" id="preview">
+            <div class="orb">✦</div>
+            <strong>Ton prochain<br>chef-d'œuvre</strong>
+            <p>Ta vidéo apparaîtra ici après génération.</p>
+          </div>
+          <div id="result" class="result hidden"></div>
+        </div>
+        <div class="info-card"><div class="info-icon">✧</div><div><b>Conseil de création</b><p>Précise le mouvement de la caméra : travelling, rotation, zoom lent ou vue aérienne.</p></div></div>
+        <div class="info-card"><div class="info-icon">⬡</div><div><b>Mode gratuit</b><p>La génération utilise les crédits disponibles sur ton compte fournisseur. Elle n'est pas illimitée.</p></div></div>
+      </aside>
+    </section>
+    <section class="history">
+      <div><span class="step">02</span><h2>Comment ça marche ?</h2></div>
+      <div class="steps">
+        <article><span>1</span><b>Écris ton idée</b><p>Décris la scène et les mouvements que tu souhaites.</p></article>
+        <article><span>2</span><b>Lance la création</b><p>L'IA prépare ta vidéo. Le rendu peut prendre quelques minutes.</p></article>
+        <article><span>3</span><b>Récupère le MP4</b><p>Regarde le résultat et télécharge-le sur ton téléphone.</p></article>
+      </div>
+    </section>
+    <footer>AI VIDEO STUDIO <span>·</span> Création vidéo IA <span>·</span> Version 1.0</footer>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
