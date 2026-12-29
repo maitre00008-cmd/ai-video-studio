@@ -1,0 +1,12 @@
+here{
+  "name": "ai-video-studio",
+  "version": "1.0.0",
+  "description": "Application de génération de vidéos par intelligence artificielle",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
