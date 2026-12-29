@@ -1,0 +1,61 @@
+const form = document.getElementById("video-form");
+const promptInput = document.getElementById("prompt");
+const durationSelect = document.getElementById("duration");
+const aspectRatioSelect = document.getElementById("aspect-ratio");
+const generateBtn = document.getElementById("generate-btn");
+const statusBox = document.getElementById("status-box");
+const statusText = document.getElementById("status-text");
+const resultBox = document.getElementById("result-box");
+const resultVideo = document.getElementById("result-video");
+const downloadLink = document.getElementById("download-link");
+
+function setStatus(message) {
+  statusBox.classList.remove("hidden");
+  statusText.textContent = message;
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const prompt = promptInput.value.trim();
+  if (!prompt) return;
+
+  generateBtn.disabled = true;
+  resultBox.classList.add("hidden");
+  setStatus("Envoi de la demande à AI Video Studio...");
+
+  try {
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        prompt,
+        duration: Number(durationSelect.value),
+        aspectRatio: aspectRatioSelect.value,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Erreur lors de la génération de la vidéo.");
+    }
+
+    const videoUrl = data.videoUrl || data.url;
+    if (!videoUrl) {
+      throw new Error("Aucune URL vidéo reçue du serveur.");
+    }
+
+    resultVideo.src = videoUrl;
+    downloadLink.href = videoUrl;
+    resultBox.classList.remove("hidden");
+    setStatus("Vidéo prête !");
+  } catch (error) {
+    setStatus(`Erreur : ${error.message}`);
+  } finally {
+    generateBtn.disabled = false;
+  }
+});
+￼Enter
