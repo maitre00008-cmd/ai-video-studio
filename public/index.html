@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Video Studio</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>AI Video Studio</h1>
+      <p class="subtitle">Générez une vidéo à partir d'une description textuelle avec Magic Hour.</p>
+    </header>
+
+    <form id="video-form" class="card">
+      <label for="prompt">Description de la vidéo (prompt)</label>
+      <textarea
+        id="prompt"
+        name="prompt"
+        rows="4"
+        placeholder="Exemple : Un atelier de réparation automobile éclairé par une lumière dorée, plan cinématographique..."
+        required
+      ></textarea>
+
+      <div class="row">
+        <div class="field">
+          <label for="duration">Durée (secondes)</label>
+          <select id="duration" name="duration">
+            <option value="5" selected>5 secondes</option>
+            <option value="10">10 secondes</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="aspect-ratio">Format</label>
+          <select id="aspect-ratio" name="aspectRatio">
+            <option value="9:16" selected>Vertical (9:16)</option>
+            <option value="16:9">Horizontal (16:9)</option>
+            <option value="1:1">Carré (1:1)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" id="generate-btn" class="btn">Générer la vidéo</button>
+    </form>
+
+    <section id="status-box" class="card hidden" aria-live="polite">
+      <p id="status-text">Préparation...</p>
+    </section>
+
+    <section id="result-box" class="card hidden">
+      <h2>Résultat</h2>
+      <video id="result-video" controls playsinline></video>
+      <a id="download-link" class="btn secondary" download="ai-video-studio.mp4">Télécharger la vidéo</a>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+￼Enter
